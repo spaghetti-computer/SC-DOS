@@ -42,6 +42,8 @@ make test     # Mesen testRunner (local Mesen required)
 
 Requires [cc65](https://cc65.github.io/) (`ca65` / `ld65`), Python 3, and `assets/Groria.fnt`.
 
+Tagged releases (`v*`) publish `sc-dos.nes` on the GitHub Releases page.
+
 ## Layout
 
 | Path | Role |
