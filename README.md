@@ -52,6 +52,8 @@ Requires [cc65](https://cc65.github.io/) (`ca65` / `ld65`), Python 3, and `asset
 | `disk/` | Disk abstraction (`romdisk` / `sddisk` stubs) |
 | `docs/` | SPEC / ROADMAP |
 
-## Credit
+## Credits
 
 `©SPAGHETTI COMPUTER`
+
+**Groria** — bitmap font by [Hügelton Instruments](https://github.com/hugelton), licensed under the [SIL Open Font License (OFL)](https://openfontlicense.org/). Source file: `assets/Groria.fnt`.
