@@ -1,4 +1,4 @@
--- SC-DOS V0.2 Mesen testRunner
+-- SC-DOS V0.3 Mesen testRunner
 -- Boot banner, ] prompt, HELP / VER / HOME / SYNTAX ERROR, CHR integrity
 
 local ok, top_err = pcall(function()
@@ -101,7 +101,7 @@ local ok, top_err = pcall(function()
       if not booted and frame == 40 then
         chr_snap = {}
         for a = 0, 0x1FFF do chr_snap[a] = emu.read(a, PPU) end
-        check(row(0):find("SC-DOS V0.2", 1, true) ~= nil, "boot banner SC-DOS V0.2")
+        check(row(0):find("SC-DOS V0.3", 1, true) ~= nil, "boot banner SC-DOS V0.3")
         check(row(1):find("[A9]SPAGHETTI COMPUTER", 1, true) ~= nil, "boot ©SPAGHETTI COMPUTER")
         check(row(2):find("]", 1, true) ~= nil, "] prompt on row 2")
         check_ppu_integrity("boot")
@@ -113,7 +113,7 @@ local ok, top_err = pcall(function()
         wait_until = frame + 180
       elseif stage == 1 and #keys_queue == 0 and frame >= wait_until then
         check(screen_has("HOME HELP VER") ~= nil, "HELP lists commands")
-        check(screen_has("SC-DOS V0.2") ~= nil, "VER shows version")
+        check(screen_has("SC-DOS V0.3") ~= nil, "VER shows version")
         check(screen_has("SYNTAX ERROR") ~= nil, "FOO -> SYNTAX ERROR")
         check_ppu_integrity("after HELP/VER/FOO")
         stage = 2
@@ -135,6 +135,14 @@ local ok, top_err = pcall(function()
         check(screen_has("OK") ~= nil, "BRUN DEMO returns")
         check(screen_has("FILE NOT FOUND") ~= nil, "missing file error")
         check_ppu_integrity("after disk commands")
+        stage = 4
+        enqueue("SAVE COPY 6000 000B\rRENAME COPY NEW\rCATALOG\rDELETE NEW\rBLOAD NEW\rDELETE DEMO\r")
+        wait_until = frame + 260
+      elseif stage == 4 and #keys_queue == 0 and frame >= wait_until then
+        check(screen_has("B NEW") ~= nil, "renamed RAM file listed")
+        check(screen_has("FILE NOT FOUND") ~= nil, "deleted file not found")
+        check(screen_has("READ ONLY") ~= nil, "ROM delete rejected")
+        check_ppu_integrity("after RAM disk commands")
         if failures == 0 then
           print("ALL PASS")
           emu.stop(0)
@@ -144,7 +152,7 @@ local ok, top_err = pcall(function()
         end
       end
 
-      if frame > 1400 then
+      if frame > 1900 then
         print("TIMEOUT stage=" .. stage .. " failures=" .. failures)
         for r = 0, 10 do print(string.format("R%02d:%s", r, row(r))) end
         emu.stop(1)

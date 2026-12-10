@@ -10,7 +10,7 @@
 .export dos_init, dos_exec_line
 .exportzp cmd_ptr, parse_idx
 
-.import cmd_home, cmd_help, cmd_ver, cmd_catalog, cmd_type, cmd_bload, cmd_brun
+.import cmd_home, cmd_help, cmd_ver, cmd_catalog, cmd_type, cmd_bload, cmd_brun, cmd_save, cmd_delete, cmd_rename
 .import disk_init
 .import console_puts, console_putc
 
@@ -129,4 +129,10 @@ cmd_table:
         .word cmd_bload
         .byte "BRUN", 0
         .word cmd_brun
+        .byte "SAVE",0
+        .word cmd_save
+        .byte "DELETE",0
+        .word cmd_delete
+        .byte "RENAME",0
+        .word cmd_rename
         .byte 0

@@ -24,6 +24,7 @@ KERNEL_OBJS := \
 	$(BUILD)/cmds.o \
 	$(BUILD)/files.o \
 	$(BUILD)/disk.o \
+	$(BUILD)/ramdisk.o \
 	$(BUILD)/$(DISK_BACKEND).o
 
 SH_OBJS := \
@@ -60,7 +61,7 @@ $(BUILD)/kernel.o $(BUILD)/cmds.o $(BUILD)/files.o: $(BUILD)/%.o: $(KERNEL)/%.s 
 $(BUILD)/shell.o $(BUILD)/linedit.o: $(BUILD)/%.o: $(SHDIR)/%.s | $(BUILD)
 	$(CA65) $(CA65FLAGS) -o $@ $<
 
-$(BUILD)/disk.o $(BUILD)/romdisk.o $(BUILD)/sddisk.o: $(BUILD)/%.o: $(DISK)/%.s | $(BUILD)
+$(BUILD)/disk.o $(BUILD)/ramdisk.o $(BUILD)/romdisk.o $(BUILD)/sddisk.o: $(BUILD)/%.o: $(DISK)/%.s | $(BUILD)
 	$(CA65) $(CA65FLAGS) -o $@ $<
 
 $(ROM): $(OBJS) $(BIOS)/nes.cfg

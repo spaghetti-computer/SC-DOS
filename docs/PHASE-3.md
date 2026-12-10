@@ -1,0 +1,3 @@
+# Phase 3: volatile RAM disk
+
+ROM disk remains read-only. $6000-$6FFF is binary load/run space; $7000-$71FF directory; $7200-$7FFF seven fixed 512-byte file slots. Directory is cleared on every DOS boot. `SAVE name address length` saves raw binary bytes (hexadecimal arguments, optional $ prefix), no overwrite. `DELETE name`, `RENAME old new` affect RAM files only. `CATALOG`, `BLOAD`, `BRUN` see both disks. Example: `BLOAD DEMO`, `SAVE COPY 6000 000B`, `RENAME COPY NEW`, `CATALOG`, `DELETE NEW`. This is not BASIC source SAVE, nor persistent SD storage. Build and Mesen tests not yet executed. Phase 1/2 branch is the base; latest main CI Pillow dependency included independently.

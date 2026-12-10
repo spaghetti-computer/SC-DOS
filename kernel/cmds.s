@@ -34,6 +34,6 @@
 
 .segment "RODATA"
 help_msg:
-        .byte "HOME HELP VER CATALOG", $0D, "TYPE BLOAD BRUN", 0
+        .byte "HOME HELP VER CATALOG", $0D, "TYPE BLOAD BRUN", $0D, "SAVE DELETE RENAME", 0
 ver_msg:
-        .byte "SC-DOS V0.2", 0
+        .byte "SC-DOS V0.3", 0

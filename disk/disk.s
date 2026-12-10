@@ -2,6 +2,9 @@
 .export disk_init, disk_status, disk_entry, disk_find
 .exportzp disk_name, disk_data, disk_size, disk_type, disk_load
 .import disk_backend_init, disk_backend_status, disk_backend_entry
+.import ram_init, ram_entry
+.exportzp disk_writable
+
 .segment "ZEROPAGE": zeropage
 disk_name: .res 2
 disk_data: .res 2
@@ -10,10 +13,35 @@ disk_type: .res 1
 disk_load: .res 2
 find_name: .res 2
 find_index: .res 1
+disk_writable: .res 1
+entry_index: .res 1
+rom_scan: .res 1
 .segment "KERNEL"
-disk_init: jmp disk_backend_init
+disk_init: jsr ram_init
+ jmp disk_backend_init
 disk_status: jmp disk_backend_status
-disk_entry: jmp disk_backend_entry
+disk_entry:
+ stx entry_index
+ lda #0
+ sta disk_writable
+ sta rom_scan
+ ldx #0
+@rom:
+ jsr disk_backend_entry
+ bne @ram
+ lda entry_index
+ beq @ok
+ dec entry_index
+ ; backend does not preserve X, keep index separately via count
+ ldx rom_scan
+ inx
+ stx rom_scan
+ jmp @rom
+@ram:
+ ldx entry_index
+ jmp ram_entry
+@ok: lda #0
+ rts
 ; A/X = filename pointer, returns selected entry fields on success.
 .proc disk_find
  sta find_name

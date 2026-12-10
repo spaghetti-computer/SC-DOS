@@ -35,6 +35,6 @@
 
 .segment "RODATA"
 banner1:
-        .byte "SC-DOS V0.2", 0
+        .byte "SC-DOS V0.3", 0
 banner2:
         .byte $A9, "SPAGHETTI COMPUTER", 0   ; © from Groria
