@@ -14,10 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install cc65
+      - name: Install cc65 and Pillow
         run: |
           sudo apt-get update
-          sudo apt-get install -y cc65
+          sudo apt-get install -y cc65 python3-pil
 
       - name: Build ROM
         run: make
