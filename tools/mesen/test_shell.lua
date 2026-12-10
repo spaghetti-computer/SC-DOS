@@ -1,5 +1,5 @@
 -- SC-DOS V0.1 Mesen testRunner
--- Boot banner, ] prompt, HELP / VER / HOME / SYNTAX ERROR, CHR integrity
+-- Boot banner, $ prompt, HELP / VER / HOME / SYNTAX ERROR, CHR integrity
 
 local ok, top_err = pcall(function()
   local RAM = emu.memType.nesInternalRam
@@ -103,7 +103,7 @@ local ok, top_err = pcall(function()
         for a = 0, 0x1FFF do chr_snap[a] = emu.read(a, PPU) end
         check(row(0):find("SC-DOS V0.1", 1, true) ~= nil, "boot banner SC-DOS V0.1")
         check(row(1):find("[A9]SPAGHETTI COMPUTER", 1, true) ~= nil, "boot ©SPAGHETTI COMPUTER")
-        check(row(2):find("]", 1, true) ~= nil, "] prompt on row 2")
+        check(row(2):find("$", 1, true) ~= nil, "$ prompt on row 2")
         check_ppu_integrity("boot")
         booted = true
         stage = 1
@@ -120,7 +120,7 @@ local ok, top_err = pcall(function()
         enqueue("HOME\r")
         wait_until = frame + 90
       elseif stage == 2 and #keys_queue == 0 and frame >= wait_until then
-        check(row(0):find("]", 1, true) ~= nil, "HOME clears; ] on row 0")
+        check(row(0):find("$", 1, true) ~= nil, "HOME clears; $ on row 0")
         check(row(1):match("^%s*$") ~= nil or row(1):find("_", 1, true), "HOME: row 1 empty/cursor")
         check_ppu_integrity("after HOME")
         if failures == 0 then

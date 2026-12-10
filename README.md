@@ -7,7 +7,7 @@ An original DOS for the RP2A03, inspired by Apple DOS 3.3’s command feel (no A
 - Mapper 0 / PRG-ROM 32KB / PRG-RAM 8KB / CHR-RAM 8KB
 - Family BASIC Keyboard
 - Groria system font
-- `]` prompt and line editing
+- `$` prompt and line editing
 - Commands: `HOME` `HELP` `VER`
 - Shell and DOS kernel split (so SC-BASIC can call the kernel later)
 

@@ -22,14 +22,14 @@ Apple DOS のソースコードは使用しない。
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │   Shell     │────▶│   DOS Kernel     │────▶│ Disk backend    │
-│  ] prompt   │     │  dos_exec_line   │     │ ROM Disk / SD   │
+│  $ prompt   │     │  dos_exec_line   │     │ ROM Disk / SD   │
 │  line edit  │     │  HOME HELP VER…  │     │ (swappable)     │
 └─────────────┘     └──────────────────┘     └─────────────────┘
                               ▲
                               │ 将来: SC-BASIC から直接呼び出し
 ```
 
-- **Shell** — バナー、`]` プロンプト、行編集。対話専用。
+- **Shell** — バナー、`$` プロンプト、行編集。対話専用。
 - **Kernel** — `dos_init` / `dos_exec_line`。コマンド実装。SC-BASIC から呼ぶ想定。
 - **Disk** — バックエンド交換可能。V0.1 は stub（`romdisk` 既定。`sddisk` は ESP32 SD 用プレースホルダ）。
 
@@ -38,7 +38,7 @@ Apple DOS のソースコードは使用しない。
 ```
 SC-DOS V0.1
 ©SPAGHETTI COMPUTER
-]
+$
 ```
 
 ## V0.1 コマンド

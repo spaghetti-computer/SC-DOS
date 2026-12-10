@@ -1,5 +1,5 @@
 ; SC-DOS interactive shell
-; Owns banner, ] prompt, and line-edit loop. Dispatches via dos_exec_line.
+; Owns banner, $ prompt, and line-edit loop. Dispatches via dos_exec_line.
 
 .export shell_start
 
@@ -26,7 +26,7 @@
         lda #$0D
         jsr console_putc
 
-@loop:  lda #']'
+@loop:  lda #'$'
         jsr console_putc
         jsr linedit_read            ; fills line_buf, sets cmd_ptr
         jsr dos_exec_line
