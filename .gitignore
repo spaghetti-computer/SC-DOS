@@ -1,0 +1,10 @@
+build/
+bios/font.chr
+bios/font-map.inc
+*.o
+*.nes
+*.map
+*.lbl
+*.dbg
+.DS_Store
+tools/emu/
