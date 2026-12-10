@@ -2,16 +2,16 @@
 
 An original DOS for the RP2A03, inspired by Apple DOS 3.3’s command feel (no Apple source is used).
 
-## V0.1
+## V0.2
 
 - Mapper 0 / PRG-ROM 32KB / PRG-RAM 8KB / CHR-RAM 8KB
 - Family BASIC Keyboard
 - Groria system font
 - `]` prompt and line editing
-- Commands: `HOME` `HELP` `VER`
+- Commands: `HOME` `HELP` `VER` `CATALOG` `TYPE` `BLOAD` `BRUN`
 - Shell and DOS kernel split (so SC-BASIC can call the kernel later)
 
-Storage (ROM Disk / ESP32 SD) starts in V0.2. V0.1 only has a swappable stub.
+Read-only ROM disk contains README and executable DEMO. SD backend is still a stub. Binaries load into $6000–$7FFF and BRUN calls their entry point; programs must return with RTS.
 
 ## Memory map
 
@@ -49,7 +49,7 @@ Requires [cc65](https://cc65.github.io/) (`ca65` / `ld65`), Python 3, and `asset
 | `bios/` | Boot, console, keyboard, font |
 | `shell/` | Interactive shell (banner, prompt, line edit) |
 | `kernel/` | DOS kernel (`dos_exec_line` and builtins) |
-| `disk/` | Disk abstraction (`romdisk` / `sddisk` stubs) |
+| `disk/` | Disk abstraction (`romdisk` / `sddisk` backend) |
 | `docs/` | SPEC / ROADMAP |
 
 ## Credits

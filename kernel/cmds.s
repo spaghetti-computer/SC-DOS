@@ -7,7 +7,9 @@
 .segment "KERNEL"
 
 .proc cmd_home
-        jmp console_clear
+        jsr console_clear
+        lda #0
+        rts
 .endproc
 
 .proc cmd_help
@@ -16,6 +18,7 @@
         jsr console_puts
         lda #$0D
         jsr console_putc
+        lda #0
         rts
 .endproc
 
@@ -25,11 +28,12 @@
         jsr console_puts
         lda #$0D
         jsr console_putc
+        lda #0
         rts
 .endproc
 
 .segment "RODATA"
 help_msg:
-        .byte "HOME HELP VER", 0
+        .byte "HOME HELP VER CATALOG", $0D, "TYPE BLOAD BRUN", 0
 ver_msg:
-        .byte "SC-DOS V0.1", 0
+        .byte "SC-DOS V0.2", 0

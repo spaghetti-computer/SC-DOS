@@ -61,3 +61,7 @@ SC-DOS V0.1
 - 製品クレジット: `©SPAGHETTI COMPUTER`（Groria タイル `$A9`）
 - AI 共著表記は付けない
 - ライセンスは別途決定（本リポジトリでは独断で定めない）
+
+## V0.2 read-only ROM disk
+
+`disk_entry`: X index; A=0 success, nonzero end/error. Returns disk_name, disk_type, disk_data, disk_size, disk_load. `disk_find`: A/X filename pointer. All pointers and lengths are little endian. `CATALOG`, `TYPE filename`, `BLOAD filename`, `BRUN filename`. Names are exact uppercase, no spaces, up to 32 bytes. Binaries must fit in $6000–$7FFF and return with RTS. ROM format is internal, not Apple disk-compatible. No writes or SD access. Build and emulator testing pending.

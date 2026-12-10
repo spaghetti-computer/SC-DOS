@@ -1,18 +1,43 @@
-; Disk abstraction — swappable backends (ROM Disk / ESP32 SD Disk)
-;
-; V0.1: stub only. Storage I/O lands in V0.2+.
-; Callers use disk_* entry points; link exactly one backend.
-
-.export disk_init, disk_status
-.import disk_backend_init, disk_backend_status
-
+; Common read-only disk interface. A=0 success, nonzero error.
+.export disk_init, disk_status, disk_entry, disk_find
+.exportzp disk_name, disk_data, disk_size, disk_type, disk_load
+.import disk_backend_init, disk_backend_status, disk_backend_entry
+.segment "ZEROPAGE": zeropage
+disk_name: .res 2
+disk_data: .res 2
+disk_size: .res 2
+disk_type: .res 1
+disk_load: .res 2
+find_name: .res 2
+find_index: .res 1
 .segment "KERNEL"
-
-.proc disk_init
-        jmp disk_backend_init
-.endproc
-
-; Returns A = status byte (0 = ready, nonzero = not ready / error)
-.proc disk_status
-        jmp disk_backend_status
+disk_init: jmp disk_backend_init
+disk_status: jmp disk_backend_status
+disk_entry: jmp disk_backend_entry
+; A/X = filename pointer, returns selected entry fields on success.
+.proc disk_find
+ sta find_name
+ stx find_name+1
+ lda #0
+ sta find_index
+@next:
+ ldx find_index
+ jsr disk_entry
+ bne @fail
+ ldy #0
+@compare:
+ lda (find_name),y
+ cmp (disk_name),y
+ bne @mismatch
+ cmp #0
+ beq @ok
+ iny
+ bne @compare
+@mismatch:
+ inc find_index
+ bne @next
+@fail: lda #1
+ rts
+@ok: lda #0
+ rts
 .endproc

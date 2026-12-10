@@ -24,3 +24,7 @@
 - SC-BASIC から `dos_exec_line` 呼び出し
 - カセット / 追加ボリューム
 - より豊かなシェル（履歴・編集）
+
+## Phase 1–2 implementation branch
+
+Read-only ROM disk and directory lookup, CATALOG, TYPE, BLOAD, BRUN. RAM disk and SD transport remain pending. Build and Mesen verification pending.

@@ -22,6 +22,7 @@ BIOS_OBJS := \
 KERNEL_OBJS := \
 	$(BUILD)/kernel.o \
 	$(BUILD)/cmds.o \
+	$(BUILD)/files.o \
 	$(BUILD)/disk.o \
 	$(BUILD)/$(DISK_BACKEND).o
 
@@ -53,7 +54,7 @@ $(BUILD):
 $(BUILD)/header.o $(BUILD)/boot.o $(BUILD)/console.o $(BUILD)/keyboard.o $(BUILD)/chr.o: $(BUILD)/%.o: $(BIOS)/%.s $(CHR) | $(BUILD)
 	$(CA65) $(CA65FLAGS) -o $@ $<
 
-$(BUILD)/kernel.o $(BUILD)/cmds.o: $(BUILD)/%.o: $(KERNEL)/%.s | $(BUILD)
+$(BUILD)/kernel.o $(BUILD)/cmds.o $(BUILD)/files.o: $(BUILD)/%.o: $(KERNEL)/%.s | $(BUILD)
 	$(CA65) $(CA65FLAGS) -o $@ $<
 
 $(BUILD)/shell.o $(BUILD)/linedit.o: $(BUILD)/%.o: $(SHDIR)/%.s | $(BUILD)

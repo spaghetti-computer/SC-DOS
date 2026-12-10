@@ -8,9 +8,9 @@
 ; Shell owns the prompt / line editor. Kernel owns verbs.
 
 .export dos_init, dos_exec_line
-.exportzp cmd_ptr
+.exportzp cmd_ptr, parse_idx
 
-.import cmd_home, cmd_help, cmd_ver
+.import cmd_home, cmd_help, cmd_ver, cmd_catalog, cmd_type, cmd_bload, cmd_brun
 .import disk_init
 .import console_puts, console_putc
 
@@ -85,9 +85,7 @@ jmp_vec:      .res 2
         inx
         lda cmd_table,x
         sta jmp_vec+1
-        jsr do_jump
-        lda #0
-        rts
+        jmp do_jump
 @unknown:
         lda #<msg_syntax
         ldx #>msg_syntax
@@ -123,4 +121,12 @@ cmd_table:
         .word cmd_help
         .byte "VER", 0
         .word cmd_ver
+        .byte "CATALOG", 0
+        .word cmd_catalog
+        .byte "TYPE", 0
+        .word cmd_type
+        .byte "BLOAD", 0
+        .word cmd_bload
+        .byte "BRUN", 0
+        .word cmd_brun
         .byte 0
