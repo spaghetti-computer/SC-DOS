@@ -134,8 +134,20 @@ def assign_tiles(
         mapping[code] = tile
         notes.append(f"U+{code:04X} {g['ch']!r} -> ${tile:02X}")
 
-    if 0x24 not in mapping:
-        notes.append("U+0024 '$' missing in source font — tile $24 blank")
+    # Groria.fnt omits '$'; synthesize a simple 8x8 glyph so PRINT "$" works.
+    if 0x24 not in mapping or not any(tiles[0x24]):
+        tiles[0x24] = [
+            0b00010000,  # ...#....
+            0b00111100,  # ..####..
+            0b01010000,  # .#.#....
+            0b00111100,  # ..####..
+            0b00010100,  # ...#.#..
+            0b00111100,  # ..####..
+            0b00010000,  # ...#....
+            0b00000000,
+        ]
+        mapping[0x24] = 0x24
+        notes.append("U+0024 '$' synthesized (missing in Groria.fnt)")
 
     return tiles, mapping, notes
 
